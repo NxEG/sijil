@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سِجِل — سجل ضغط ونبض على جهازك</title>
+<meta name="description" content="سجل ضغط الدم والنبض يوميًا على جهازك: بلا حساب، بلا إعلانات، يعمل بدون إنترنت، وتصدير CSV وطباعة تقرير للطبيب.">
+<meta name="theme-color" content="#24404a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img src="icon.svg" alt="" width="36" height="36">
+  <div><h1>سِجِل</h1><p class="tag">سجل ضغط ونبض على جهازك</p></div>
+</header>
+<main>
+  <p class="print-only" id="printmeta"></p>
+  <p class="disclaimer" role="note"><b>سِجِل أداة تسجيل، مش تشخيص ولا بديل عن الطبيب.</b> الأرقام بتتسجل زي ما هي، والقرار الطبي للطبيب المختص.</p>
+
+  <section class="card form-card">
+    <h2>قياس جديد</h2>
+    <form id="form" autocomplete="off">
+      <div class="grid">
+        <label class="field">الانقباضي (العالي)
+          <input id="sys" inputmode="numeric" placeholder="١٢٠">
+        </label>
+        <label class="field">الانبساطي (الواطي)
+          <input id="dia" inputmode="numeric" placeholder="٨٠">
+        </label>
+        <label class="field">النبض — اختياري
+          <input id="pulse" inputmode="numeric" placeholder="٧٢">
+        </label>
+        <label class="field">التاريخ والوقت
+          <input id="at" type="datetime-local">
+        </label>
+      </div>
+      <p class="hint" id="athint"></p>
+      <label class="field">ملاحظة — اختياري
+        <input id="note" maxlength="120" placeholder="مثال: بعد الدوا · قبل الفطار">
+      </label>
+      <button class="primary" type="submit">سجّل القياس</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card" id="stats" aria-live="polite"></section>
+
+  <section class="card">
+    <h2>القياسات</h2>
+    <ul class="list" id="list"></ul>
+    <div class="actions">
+      <button id="export" class="ghost" type="button">صدّر CSV</button>
+      <button id="print" class="ghost" type="button">اطبع التقرير</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="privacy.html">الخصوصية</a> · سِجِل — كل حاجة على جهازك، مفيش سيرفر.
+</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

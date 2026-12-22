@@ -1,0 +1,10 @@
+سِجِل — إشعارات الطرف الثالث
+================================
+
+1) خط Readex Pro
+   - الملفات: readex-pro-arabic-400.woff2، readex-pro-arabic-700.woff2،
+     readex-pro-latin-400.woff2، readex-pro-latin-700.woff2
+   - الرخصة: SIL Open Font License 1.1 — نصها الكامل في OFL.txt بجوار الملفات.
+   - المصدر: Google Fonts (https://fonts.google.com/specimen/Readex+Pro)
+
+2) باقي الكود (HTML/CSS/JS) مكتوب من الصفر لهذا التطبيق، بلا أي مكتبة خارجية.
