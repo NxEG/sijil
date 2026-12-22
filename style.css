@@ -61,3 +61,80 @@ footer a{color:var(--brand2)}
   .disclaimer{background:#fff;border:1px solid #b9a97e;font-size:9pt}
   .list li{break-inside:avoid;background:#fff}
 }
+
+/* ============================================================
+   sijil — وضع داكن
+   يُلصق في آخر style.css كما هو. مش محتاج تعديل أي سطر قديم.
+   ملاحظة: فيه هنا كمان اللونين المعتمدين للهوية والتباين
+   (--brand و --brand2) عشان الملف يبقى مكتفي بنفسه.
+   اللي مش في CSS وبرضه لازم يتغيّر: fill المربع في icon.svg
+   و meta[name=theme-color] في index.html — الاتنين لـ #224147.
+   ============================================================ */
+
+/* ١) توكنات الوضع الفاتح */
+:root{
+  --brand:#224147;              /* الهوية المعتمدة (كانت #24404a) */
+  --brand2:#36756f;             /* إصلاح التباين المعتمد (كان #4e8d86) */
+  --surface:#f7fafb;
+  --on-brand:#eaf4f4;
+  --on-brand2:#fff;
+  --brand-ink:var(--brand);
+  --link:var(--brand2);
+  --danger:#8c2f2f;
+  --warn-bg:#fff7e6;
+  --warn-line:#eadfc2;
+  --warn-ink:#4a3a12;
+  --warn-ink-strong:#3b2d0b;
+}
+
+/* ٢) استبدال الهارد كود بتوكنات */
+h2{color:var(--brand-ink)}
+.top{color:var(--on-brand)}
+.primary{color:var(--on-brand2)}
+.ghost{background:var(--card);color:var(--brand-ink)}
+input{background:var(--card);color:var(--ink)}
+.err,.del{color:var(--danger)}
+.disclaimer{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-ink)}
+.disclaimer b{color:var(--warn-ink-strong)}
+.list li{background:var(--surface)}
+footer a{color:var(--link)}
+
+/* ٣) الوضع الداكن — اختيار يدوي */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#14120f; --card:#1e1b17; --surface:#24201b; --line:#332d26;
+  --ink:#f6f1e9; --muted:#bdb3a6;
+  --brand-ink:#b4d9e0; --link:#6cc7d8; --danger:#f0907f;
+  --warn-bg:#2e2513; --warn-line:#4d3f1e; --warn-ink:#ead5ab; --warn-ink-strong:#f7e6c3;
+}
+:root[data-theme="dark"] .top{border-bottom:1px solid var(--line)}
+
+/* ٤) الوضع الداكن — تابع للنظام، إلا لو المستخدم اختار فاتح بإيده */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#14120f; --card:#1e1b17; --surface:#24201b; --line:#332d26;
+    --ink:#f6f1e9; --muted:#bdb3a6;
+    --brand-ink:#b4d9e0; --link:#6cc7d8; --danger:#f0907f;
+    --warn-bg:#2e2513; --warn-line:#4d3f1e; --warn-ink:#ead5ab; --warn-ink-strong:#f7e6c3;
+  }
+  :root:not([data-theme="light"]) .top{border-bottom:1px solid var(--line)}
+}
+
+/* ٥) الطباعة — إلزامي.
+   من غير البلوك ده: في الوضع الداكن الورقة بتطبع بنص فاتح على أبيض،
+   وصندوق التنبيه بيطبع بخلفية غامقة لأن قواعده الجديدة بتيجي بعد قواعد الطباعة القديمة.
+   المحدّدات دي لازم تفضل آخر حاجة في الملف. */
+@media print{
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"],
+  :root:not([data-theme="light"]){
+    color-scheme:light;
+    --bg:#fff; --card:#fff; --surface:#fff; --line:#dbe5e7;
+    --ink:#0f1f24; --muted:#4f6470; --on-brand:#0f1f24;
+    --brand-ink:#224147; --link:#36756f; --danger:#8c2f2f;
+    --warn-bg:#fff; --warn-line:#b9a97e; --warn-ink:#4a3a12; --warn-ink-strong:#3b2d0b;
+  }
+  body{background:#fff;color:var(--ink)}
+}
