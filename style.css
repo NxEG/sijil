@@ -214,3 +214,18 @@ footer a{color:var(--link)}
   }
   body{background:#fff;color:var(--ink)}
 }
+
+/* ===== حقول واضحة + placeholder مقروء + تحذير ملوّن ===== */
+::placeholder{color:var(--muted);opacity:1}
+input,select,textarea{border-color:#707677}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{border-color:#86827e}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) input,
+  :root:not([data-theme="light"]) select,
+  :root:not([data-theme="light"]) textarea{border-color:#86827e}
+}
+.bad{color:#8c2f2f}
+:root[data-theme="dark"] .bad{color:#f0907f}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .bad{color:#f0907f}
+}
