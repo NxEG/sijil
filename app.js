@@ -152,6 +152,19 @@
   }
 
   $('#form').addEventListener('submit', function (ev) {
+    var atT = document.getElementById('atText');
+    if (atT) {
+      var parsedAt = parseAt(atT.value);
+      if (!parsedAt) {
+        ev.preventDefault();
+        showErr('التاريخ مش مفهوم — اكتبه زي: ٢٤ ديسمبر ٢٠٢٦ · ١٢:٤٠ م، ومش هيتسجل حاجة غير لما يبقى صح.');
+        atT.focus();
+        var hh = document.getElementById('athint');
+        if (hh) { hh.classList.add('bad'); hh.textContent = 'التاريخ مش مفهوم — مش هيتسجل حاجة.'; }
+        return;
+      }
+      document.getElementById('at').value = parsedAt;
+    }
     ev.preventDefault();
     showErr('');
     var sys = S.toEn($('#sys').value);
